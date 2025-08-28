@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --secondary-color: #a3a3a3;
+  --primary-bg: #f5efe0; /* light beige */
+  --primary-heading: #6b3f26; /* dark brown */
+  --primary-text: #8a6f5c; /* medium brown/taupe */
+  --button-light-bg: #e0d8c7; /* slightly darker beige than main background */
+  --button-dark-bg: #5c524a; /* dark grayish-brown */
+  --button-dark-text: #e0e0e0; /* light gray/off-white */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  background: var(--primary-bg); /* Fallback for gradient */
+  min-height: 100vh;
+}
+
+/* Apply gradient to body */
+body {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, #f0eae0 100%); /* Subtle beige gradient */
+}
+
+.terminal-container {
+  position: relative;
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+}
+
+.terminal-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-heading) var(--button-light-bg); /* Scrollbar marrón sobre beige claro */
+}
+
+.terminal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+  background: var(--button-light-bg); /* Fondo del track del scrollbar beige claro */
+  border-radius: 3px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+  background: var(--primary-heading); /* Color del thumb del scrollbar marrón */
+  border-radius: 3px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+  background: #5a351f; /* Marrón más oscuro al pasar el ratón */
+}
+
+.copy-button:hover {
+  background: rgba(0, 0, 0, 0.1); /* Fondo más oscuro para el botón de copiar en fondo claro */
+}
+
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra más sutil para fondo claro */
+}
+
+.avatar {
+  @apply relative inline-block;
+}
+
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom scrollbar for the entire page */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0eae0; /* Fondo del track del scrollbar principal (beige muy claro) */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-heading); /* Color del thumb del scrollbar principal (marrón) */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a351f; /* Marrón más oscuro al pasar el ratón */
+}
+
+/* Responsive text scaling */
+@media (max-width: 640px) {
+  .terminal-content {
+    font-size: 12px;
+  }
+}
+
+/* Removed pricing-card animation */
+/* .pricing-card:hover {
+  animation: float 3s ease-in-out infinite;
+} */
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-heading) 0%, #5a351f 100%); /* Degradado de texto marrón */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Prose styles for content pages */
+.prose {
+  line-height: 1.7;
+  color: var(--primary-text); /* Texto principal */
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: var(--primary-heading); /* Títulos */
+}
+
+.prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+}
+
+.prose ul {
+  margin-bottom: 1rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
